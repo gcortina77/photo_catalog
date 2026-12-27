@@ -4,6 +4,13 @@ Applicazione web locale per sfogliare tutto il proprio archivio di foto, diviso 
 **categoria**. Gira come pacchetto portatile: nessun server web e nessun server di database da
 installare, nessuna dipendenza npm.
 
+## Scaricare la versione pronta
+
+Il repository contiene il codice sorgente ma non Node.js (`runtime\node.exe`, 89 MB). Per avere
+l'app pronta da avviare su Windows si scarica il pacchetto portatile dalla pagina
+[Releases](https://github.com/gcortina77/catalogoFoto/releases/latest): estrarre lo zip e fare
+doppio clic su `Avvia.bat`.
+
 ## Come si usa
 
 1. Avviare (`npm start` dai sorgenti, oppure `Avvia.bat` dal pacchetto) e aprire
