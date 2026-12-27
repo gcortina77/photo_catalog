@@ -172,14 +172,23 @@ accanto ai sorgenti; cancellarli riporta tutto a zero (le foto sul disco non son
 ## Pacchetto portatile
 
 ```powershell
-.\pacchetto\build.ps1
+powershell -ExecutionPolicy Bypass -File .\pacchetto\build.ps1 -Prova
 ```
 
-Scarica Node.js ufficiale, ne verifica l'impronta SHA-256 e produce
-`pacchetto\dist\CatalogoFoto-<versione>-win-x64.zip`. Chi lo riceve estrae e fa doppio clic su
-`Avvia.bat`. Nel pacchetto database e miniature stanno in `dati\` (variabili `CATALOGO_DB` e
-`CATALOGO_MINIATURE`), così aggiornare `app\` non li tocca.
+Scarica Node.js ufficiale da nodejs.org (una volta sola, poi resta in `pacchetto\cache\`), ne
+verifica l'impronta SHA-256 con `SHASUMS256.txt` e produce
+`pacchetto\dist\CatalogoFoto-<versione>-win-x64.zip`; la versione viene da `app\package.json`.
+Con `-Prova` estrae lo zip in una cartella temporanea, avvia il server su una porta libera e
+controlla che risponda. `-NodeVersion v24.x.y` sceglie un'altra versione di Node (almeno la 22.5).
 
-Se si aggiunge un modulo in radice (com'è stato per `windows.js`) va inserito nell'elenco
-`$fileApp` di `build.ps1`, e la riga
-`new Database(...)` di `db.js` non va riformattata: lo script la riscrive alla lettera.
+Lo script copia tutta la cartella `app\` (i nuovi moduli entrano da soli) tranne `catalogo.db*`,
+`miniature\` e `node_modules\`, e si ferma se nel pacchetto finirebbero dati personali. Chi lo
+riceve estrae e fa doppio clic su `Avvia.bat`. Nel pacchetto database e miniature stanno in
+`dati\` (variabili `CATALOGO_DB` e `CATALOGO_MINIATURE`), così aggiornare `app\` non li tocca.
+
+Per pubblicare una nuova versione: aumentare `version` in `app\package.json`, rifare il
+pacchetto e allegarlo a una Release:
+
+```powershell
+gh release create v1.2.0 .\pacchetto\dist\CatalogoFoto-1.2.0-win-x64.zip --title "Catalogo Foto 1.2.0"
+```

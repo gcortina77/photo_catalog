@@ -12,3 +12,8 @@ backup-prima-modifica/
 
 # Pacchetti portatili generati
 dist/
+
+# Script del pacchetto: download di Node, cartella di lavoro e zip prodotti
+pacchetto/cache/
+pacchetto/dist/
+pacchetto/lavoro/
