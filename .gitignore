@@ -9,3 +9,6 @@ runtime/node.exe
 
 # Copia di sicurezza locale fatta prima della modifica RAW/doppioni
 backup-prima-modifica/
+
+# Pacchetti portatili generati
+dist/
