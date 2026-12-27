@@ -8,7 +8,7 @@ installare, nessuna dipendenza npm.
 
 Il repository contiene il codice sorgente ma non Node.js (`runtime\node.exe`, 89 MB). Per avere
 l'app pronta da avviare su Windows si scarica il pacchetto portatile dalla pagina
-[Releases](https://github.com/gcortina77/catalogoFoto/releases/latest): estrarre lo zip e fare
+[Releases](https://github.com/gcortina77/photo_catalog/releases/latest): estrarre lo zip e fare
 doppio clic su `Avvia.bat`.
 
 ## Come si usa
